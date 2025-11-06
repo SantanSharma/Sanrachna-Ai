@@ -1,0 +1,83 @@
+<div class="dashboard-container">
+  <div class="dashboard-header">
+    <div class="header-content">
+      <h1>Dashboard</h1>
+      <button class="btn btn-logout" (click)="logout()">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+          <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0v2z"/>
+          <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708l3-3z"/>
+        </svg>
+        Logout
+      </button>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+      <p>Loading your profile...</p>
+    </div>
+
+    <div class="error-container" *ngIf="errorMessage && !loading">
+      <div class="error-box">
+        {{ errorMessage }}
+      </div>
+    </div>
+
+    <div *ngIf="userProfile && !loading" class="profile-section">
+      <div class="profile-card">
+        <div class="profile-header">
+          <div class="avatar">
+            {{ userProfile.name.charAt(0).toUpperCase() }}
+          </div>
+          <div class="profile-info">
+            <h2>{{ userProfile.name }}</h2>
+            <p class="email">{{ userProfile.email }}</p>
+            <div class="roles">
+              <span
+                *ngFor="let role of userProfile.roles"
+                class="badge"
+                [ngClass]="getRoleBadgeClass(role)"
+              >
+                {{ role }}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="apps-section">
+        <h3>Your Applications</h3>
+        <p class="apps-subtitle" *ngIf="userProfile.apps.length > 0">
+          You have access to {{ userProfile.apps.length }} application(s)
+        </p>
+        <p class="apps-subtitle" *ngIf="userProfile.apps.length === 0">
+          You don't have access to any applications yet
+        </p>
+
+        <div class="apps-grid" *ngIf="userProfile.apps.length > 0">
+          <div *ngFor="let app of userProfile.apps" class="app-card">
+            <div class="app-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16">
+                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+              </svg>
+            </div>
+            <div class="app-info">
+              <h4>{{ app.name }}</h4>
+              <p class="app-key">{{ app.key }}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-apps" *ngIf="userProfile.apps.length === 0">
+          <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+          </svg>
+          <p>Contact your administrator to get access to applications</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

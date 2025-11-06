@@ -1,0 +1,5 @@
+/* Global reset for the app component */
+:host {
+  display: block;
+  height: 100vh;
+}
